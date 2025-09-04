@@ -1,0 +1,47 @@
+<div class="todo-app">
+  <h1>Lista de Tareas</h1>
+  
+  <div class="add-task">
+    <input 
+      type="text" 
+      [(ngModel)]="newTaskText" 
+      #newTask="ngModel"
+      placeholder="Agregar nueva tarea..."
+      (keyup.enter)="addTask()"
+      class="task-input">
+    <button (click)="addTask()" class="add-btn">Agregar</button>
+  </div>
+
+  <div class="tasks-list">
+    @for (task of tasks; track task.id) {
+      <div class="task-item" [class.completed]="task.completed">
+        @if (!task.editing) {
+          <input 
+            type="checkbox" 
+            [(ngModel)]="task.completed"
+            #taskCheck="ngModel"
+            class="task-checkbox">
+          <span class="task-text">{{ task.text }}</span>
+          <div class="task-actions">
+            <button (click)="startEdit(task)" class="edit-btn">Editar</button>
+            <button (click)="deleteTask(task.id)" class="delete-btn">Eliminar</button>
+          </div>
+        } @else {
+          <input 
+            type="text" 
+            [(ngModel)]="editingText"
+            #editTask="ngModel"
+            (keyup.enter)="saveEdit(task)"
+            (keyup.escape)="cancelEdit(task)"
+            class="edit-input">
+          <div class="edit-actions">
+            <button (click)="saveEdit(task)" class="save-btn">Guardar</button>
+            <button (click)="cancelEdit(task)" class="cancel-btn">Cancelar</button>
+          </div>
+        }
+      </div>
+    } @empty {
+      <p class="no-tasks">No hay tareas. ¡Agrega una nueva!</p>
+    }
+  </div>
+</div>

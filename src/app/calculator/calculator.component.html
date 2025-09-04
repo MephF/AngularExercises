@@ -1,0 +1,40 @@
+<div class="calculator">
+  <h1>Calculadora</h1>
+  
+  <div class="inputs">
+    <div class="input-group">
+      <label>Número 1:</label>
+      <input 
+        type="number" 
+        [(ngModel)]="numero1" 
+        #num1="ngModel"
+        (input)="calcular()"
+        placeholder="Ingrese el primer número"
+        class="number-input">
+    </div>
+    
+    <div class="input-group">
+      <label>Número 2:</label>
+      <input 
+        type="number" 
+        [(ngModel)]="numero2" 
+        #num2="ngModel"
+        (input)="calcular()"
+        placeholder="Ingrese el segundo número"
+        class="number-input">
+    </div>
+  </div>
+
+  <div class="result-section">
+    <div class="result">
+      <strong>Resultado: </strong>
+      @if (resultado !== null) {
+        <span class="result-value">{{ resultado }}</span>
+      } @else {
+        <span class="no-result">Ingrese ambos números</span>
+      }
+    </div>
+    
+    <button (click)="limpiar()" class="clear-btn">Limpiar</button>
+  </div>
+</div>
