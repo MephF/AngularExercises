@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import {HttpClient} from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -8,8 +9,8 @@ export class CharacterdataService {
 
   constructor(private http: HttpClient) { }
 
-  getData() {
-    this.http.get('https://rickandmortyapi.com/api/character').subscribe(data => console.log(data));
+  getData(): Observable<any> {
+    return this.http.get<any>('https://rickandmortyapi.com/api/character');
   }
 
 }
